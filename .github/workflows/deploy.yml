@@ -1,0 +1,154 @@
+name: Deploy Online Boutique
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "helm/**"
+      - "k8s/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: us-east-1
+  EKS_CLUSTER_NAME: project-bedrock-cluster
+  NAMESPACE: online-boutique
+  RELEASE_NAME: onlineboutique
+  ECR_PREFIX: project-bedrock
+
+jobs:
+  deploy:
+    name: Build, Push and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials with OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set image tag
+        run: echo "IMAGE_TAG=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Build and Push Microservices
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          services=(
+            adservice
+            cartservice
+            checkoutservice
+            currencyservice
+            emailservice
+            frontend
+            loadgenerator
+            paymentservice
+            productcatalogservice
+            recommendationservice
+            shippingservice
+          )
+
+          for service in "${services[@]}"; do
+            context="src/$service"
+
+            if [ "$service" = "cartservice" ]; then
+              context="src/cartservice/src"
+            fi
+
+            docker build \
+              --platform linux/amd64 \
+              -t "$ECR_REGISTRY/$ECR_PREFIX/$service:$IMAGE_TAG" \
+              -f "src/$service/Dockerfile" \
+              "$context"
+
+            docker push "$ECR_REGISTRY/$ECR_PREFIX/$service:$IMAGE_TAG"
+          done
+
+      - name: Configure kubectl
+        run: |
+          aws eks update-kubeconfig \
+            --region "$AWS_REGION" \
+            --name "$EKS_CLUSTER_NAME"
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+
+      - name: Get Redis Endpoint
+        run: |
+          REDIS_ENDPOINT=$(aws secretsmanager get-secret-value \
+            --secret-id project-bedrock/cart-redis \
+            --query SecretString \
+            --output text)
+
+          echo "REDIS_ENDPOINT=$REDIS_ENDPOINT" >> "$GITHUB_ENV"
+
+      - name: Deploy Online Boutique
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          helm upgrade --install "$RELEASE_NAME" ./helm-chart \
+            --namespace "$NAMESPACE" \
+            --create-namespace \
+            --values helm/values-eks.yaml \
+            --set images.repository="$ECR_REGISTRY/$ECR_PREFIX" \
+            --set images.tag="$IMAGE_TAG" \
+            --set cartDatabase.connectionString="$REDIS_ENDPOINT"
+
+      - name: Apply Ingress
+        run: |
+          kubectl apply -f k8s/ingress.yaml
+
+      - name: Wait for Frontend
+        run: |
+          kubectl rollout status deployment/frontend \
+            --namespace "$NAMESPACE" \
+            --timeout=300s
+
+      - name: Wait for Ingress Address
+        run: |
+          for i in {1..30}; do
+            ADDRESS=$(kubectl get ingress boutique-ingress \
+              --namespace "$NAMESPACE" \
+              -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+
+            if [ -n "$ADDRESS" ]; then
+              echo "Ingress address: $ADDRESS"
+              echo "ALB=$ADDRESS" >> "$GITHUB_ENV"
+              exit 0
+            fi
+
+            sleep 20
+          done
+
+          echo "Ingress address was not assigned in time."
+          exit 1
+
+      - name: Verify Store Health
+        run: |
+          for i in {1..30}; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://${ALB}/_healthz")
+
+            if [ "$STATUS" = "200" ]; then
+              echo "Online Boutique health check passed."
+              exit 0
+            fi
+
+            sleep 20
+          done
+
+          echo "Online Boutique health check failed."
+          exit 1

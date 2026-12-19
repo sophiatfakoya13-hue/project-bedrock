@@ -1,0 +1,12 @@
+grafana:
+  livenessProbe:
+    initialDelaySeconds: 120
+  resources:
+    requests:
+      memory: 512Mi
+    limits:
+      memory: 512Mi
+
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false

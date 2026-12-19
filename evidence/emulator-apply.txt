@@ -1,0 +1,1737 @@
+# data.aws_availability_zones.available:
+data "aws_availability_zones" "available" {
+    group_names = [
+        "us-east-1-zg-1",
+    ]
+    id          = "us-east-1"
+    names       = [
+        "us-east-1a",
+        "us-east-1b",
+        "us-east-1c",
+        "us-east-1d",
+        "us-east-1e",
+        "us-east-1f",
+    ]
+    region      = "us-east-1"
+    state       = "available"
+    zone_ids    = [
+        "use1-az1",
+        "use1-az2",
+        "use1-az3",
+        "use1-az4",
+        "use1-az5",
+        "use1-az6",
+    ]
+}
+
+# aws_ecr_lifecycle_policy.bedrock["adservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/adservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/adservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["cartservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/cartservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/cartservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["checkoutservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/checkoutservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/checkoutservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["currencyservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/currencyservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/currencyservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["emailservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/emailservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/emailservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["frontend"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/frontend"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/frontend"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["loadgenerator"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/loadgenerator"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/loadgenerator"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["paymentservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/paymentservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/paymentservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["productcatalogservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/productcatalogservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/productcatalogservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["recommendationservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/recommendationservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/recommendationservice"
+}
+
+# aws_ecr_lifecycle_policy.bedrock["shippingservice"]:
+resource "aws_ecr_lifecycle_policy" "bedrock" {
+    id          = "project-bedrock/shippingservice"
+    policy      = jsonencode(
+        {
+            rules = [
+                {
+                    action       = {
+                        type = "expire"
+                    }
+                    description  = "Keep only the latest 10 images"
+                    rulePriority = 1
+                    selection    = {
+                        countNumber = 10
+                        countType   = "imageCountMoreThan"
+                        tagStatus   = "any"
+                    }
+                },
+            ]
+        }
+    )
+    region      = "us-east-1"
+    registry_id = "000000000000"
+    repository  = "project-bedrock/shippingservice"
+}
+
+# aws_ecr_repository.bedrock["adservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/adservice"
+    id                   = "project-bedrock/adservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/adservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/adservice"
+    tags                 = {
+        "Name" = "project-bedrock-adservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-adservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["cartservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/cartservice"
+    id                   = "project-bedrock/cartservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/cartservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/cartservice"
+    tags                 = {
+        "Name" = "project-bedrock-cartservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-cartservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["checkoutservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/checkoutservice"
+    id                   = "project-bedrock/checkoutservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/checkoutservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/checkoutservice"
+    tags                 = {
+        "Name" = "project-bedrock-checkoutservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-checkoutservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["currencyservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/currencyservice"
+    id                   = "project-bedrock/currencyservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/currencyservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/currencyservice"
+    tags                 = {
+        "Name" = "project-bedrock-currencyservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-currencyservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["emailservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/emailservice"
+    id                   = "project-bedrock/emailservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/emailservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/emailservice"
+    tags                 = {
+        "Name" = "project-bedrock-emailservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-emailservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["frontend"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/frontend"
+    id                   = "project-bedrock/frontend"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/frontend"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/frontend"
+    tags                 = {
+        "Name" = "project-bedrock-frontend"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-frontend"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["loadgenerator"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/loadgenerator"
+    id                   = "project-bedrock/loadgenerator"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/loadgenerator"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/loadgenerator"
+    tags                 = {
+        "Name" = "project-bedrock-loadgenerator"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-loadgenerator"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["paymentservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/paymentservice"
+    id                   = "project-bedrock/paymentservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/paymentservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/paymentservice"
+    tags                 = {
+        "Name" = "project-bedrock-paymentservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-paymentservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["productcatalogservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/productcatalogservice"
+    id                   = "project-bedrock/productcatalogservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/productcatalogservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/productcatalogservice"
+    tags                 = {
+        "Name" = "project-bedrock-productcatalogservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-productcatalogservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["recommendationservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/recommendationservice"
+    id                   = "project-bedrock/recommendationservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/recommendationservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/recommendationservice"
+    tags                 = {
+        "Name" = "project-bedrock-recommendationservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-recommendationservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_ecr_repository.bedrock["shippingservice"]:
+resource "aws_ecr_repository" "bedrock" {
+    arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/project-bedrock/shippingservice"
+    id                   = "project-bedrock/shippingservice"
+    image_tag_mutability = "MUTABLE"
+    name                 = "project-bedrock/shippingservice"
+    region               = "us-east-1"
+    registry_id          = "000000000000"
+    repository_url       = "127.0.0.1:44241/project-bedrock/shippingservice"
+    tags                 = {
+        "Name" = "project-bedrock-shippingservice"
+    }
+    tags_all             = {
+        "Name"    = "project-bedrock-shippingservice"
+        "Project" = "barakat-2026-capstone"
+    }
+
+    encryption_configuration {
+        encryption_type = "AES256"
+        kms_key         = null
+    }
+
+    image_scanning_configuration {
+        scan_on_push = true
+    }
+}
+
+# aws_eip.nat:
+resource "aws_eip" "nat" {
+    allocation_id            = "eipalloc-000000000000000a3"
+    arn                      = "arn:aws:ec2:us-east-1:000000000000:elastic-ip/eipalloc-000000000000000a3"
+    association_id           = "eipassoc-000000000000000bb"
+    carrier_ip               = null
+    customer_owned_ip        = null
+    customer_owned_ipv4_pool = null
+    domain                   = "vpc"
+    id                       = "eipalloc-000000000000000a3"
+    instance                 = null
+    ipam_pool_id             = null
+    network_border_group     = "us-east-1"
+    network_interface        = "eni-000000000000000b9"
+    private_dns              = "ip-10-0-1-4.ec2.internal"
+    private_ip               = "10.0.1.4"
+    ptr_record               = null
+    public_dns               = "ec2-3-0-0-2.compute-1.amazonaws.com"
+    public_ip                = "3.0.0.2"
+    public_ipv4_pool         = "amazon"
+    region                   = "us-east-1"
+    tags                     = {}
+    tags_all                 = {
+        "Project" = "barakat-2026-capstone"
+    }
+}
+
+# aws_eks_access_entry.dev_view:
+resource "aws_eks_access_entry" "dev_view" {
+    access_entry_arn  = "arn:aws:eks:us-east-1:000000000000:access-entry/project-bedrock-cluster/user/000000000000/bedrock-dev-view/c1951c3d-0d92-bb35-25c9-9c5d0cf7b072"
+    cluster_name      = "project-bedrock-cluster"
+    created_at        = "2026-12-19T21:08:09Z"
+    id                = "project-bedrock-cluster:arn:aws:iam::000000000000:user/bedrock-dev-view"
+    kubernetes_groups = []
+    modified_at       = "2026-12-19T21:08:09Z"
+    principal_arn     = "arn:aws:iam::000000000000:user/bedrock-dev-view"
+    region            = "us-east-1"
+    tags              = {}
+    tags_all          = {
+        "Project" = "barakat-2026-capstone"
+    }
+    type              = "STANDARD"
+    user_name         = "arn:aws:iam::000000000000:user/bedrock-dev-view"
+}
+
+# aws_eks_access_entry.github_actions:
+resource "aws_eks_access_entry" "github_actions" {
+    access_entry_arn  = "arn:aws:eks:us-east-1:000000000000:access-entry/project-bedrock-cluster/role/000000000000/bedrock-github-actions/0a7ad341-7320-f608-5ad0-c2ff578f0437"
+    cluster_name      = "project-bedrock-cluster"
+    created_at        = "2026-12-19T21:08:09Z"
+    id                = "project-bedrock-cluster:arn:aws:iam::000000000000:role/bedrock-github-actions"
+    kubernetes_groups = []
+    modified_at       = "2026-12-19T21:08:09Z"
+    principal_arn     = "arn:aws:iam::000000000000:role/bedrock-github-actions"
+    region            = "us-east-1"
+    tags              = {}
+    tags_all          = {
+        "Project" = "barakat-2026-capstone"
+    }
+    type              = "STANDARD"
+    user_name         = "arn:aws:sts::000000000000:assumed-role/bedrock-github-actions/{{SessionName}}"
+}
+
+# aws_eks_access_policy_association.dev_view:
+resource "aws_eks_access_policy_association" "dev_view" {
+    associated_at = "2026-12-19 21:08:09.664 +0000 UTC"
+    cluster_name  = "project-bedrock-cluster"
+    id            = "project-bedrock-cluster#arn:aws:iam::000000000000:user/bedrock-dev-view#arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
+    modified_at   = "2026-12-19 21:08:09.664 +0000 UTC"
+    policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
+    principal_arn = "arn:aws:iam::000000000000:user/bedrock-dev-view"
+    region        = "us-east-1"
+
+    access_scope {
+        namespaces = []
+        type       = "cluster"
+    }
+}
+
+# aws_eks_access_policy_association.github_admin:
+resource "aws_eks_access_policy_association" "github_admin" {
+    associated_at = "2026-12-19 21:08:09.664 +0000 UTC"
+    cluster_name  = "project-bedrock-cluster"
+    id            = "project-bedrock-cluster#arn:aws:iam::000000000000:role/bedrock-github-actions#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+    modified_at   = "2026-12-19 21:08:09.664 +0000 UTC"
+    policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+    principal_arn = "arn:aws:iam::000000000000:role/bedrock-github-actions"
+    region        = "us-east-1"
+
+    access_scope {
+        namespaces = []
+        type       = "cluster"
+    }
+}
+
+# aws_eks_addon.bedrock["coredns"]:
+resource "aws_eks_addon" "bedrock" {
+    addon_name               = "coredns"
+    addon_version            = "v1.18.1-eksbuild.1"
+    arn                      = "arn:aws:eks:us-east-1:000000000000:addon/project-bedrock-cluster/coredns/24998432-d5f5-1eac-2866-4d447d3b2ac9"
+    cluster_name             = "project-bedrock-cluster"
+    configuration_values     = null
+    created_at               = "2026-12-19T21:08:09Z"
+    id                       = "project-bedrock-cluster:coredns"
+    modified_at              = "2026-12-19T21:08:09Z"
+    region                   = "us-east-1"
+    service_account_role_arn = null
+    tags                     = {}
+    tags_all                 = {
+        "Project" = "barakat-2026-capstone"
+    }
+
+    namespace_config {
+        namespace = "kube-system"
+    }
+}
+
+# aws_eks_addon.bedrock["eks-pod-identity-agent"]:
+resource "aws_eks_addon" "bedrock" {
+    addon_name               = "eks-pod-identity-agent"
+    addon_version            = "v1.9.0-eksbuild.1"
+    arn                      = "arn:aws:eks:us-east-1:000000000000:addon/project-bedrock-cluster/eks-pod-identity-agent/e884b2fa-4f62-1130-f434-51ed187089b6"
+    cluster_name             = "project-bedrock-cluster"
+    configuration_values     = null
+    created_at               = "2026-12-19T21:08:09Z"
+    id                       = "project-bedrock-cluster:eks-pod-identity-agent"
+    modified_at              = "2026-12-19T21:08:09Z"
+    region                   = "us-east-1"
+    service_account_role_arn = null
+    tags                     = {}
+    tags_all                 = {
+        "Project" = "barakat-2026-capstone"
+    }
+
+    namespace_config {
+        namespace = "kube-system"
+    }
+}
+
+# aws_eks_addon.bedrock["kube-proxy"]:
+resource "aws_eks_addon" "bedrock" {
+    addon_name               = "kube-proxy"
+    addon_version            = "v1.37.0-eksbuild.1"
+    arn                      = "arn:aws:eks:us-east-1:000000000000:addon/project-bedrock-cluster/kube-proxy/f4d20995-ed96-5548-d69a-5449e6337d3d"
+    cluster_name             = "project-bedrock-cluster"
+    configuration_values     = null
+    created_at               = "2026-12-19T21:08:09Z"
+    id                       = "project-bedrock-cluster:kube-proxy"
+    modified_at              = "2026-12-19T21:08:09Z"
+    region                   = "us-east-1"
+    service_account_role_arn = null
+    tags                     = {}
+    tags_all                 = {
+        "Project" = "barakat-2026-capstone"
+    }
+
+    namespace_config {
+        namespace = "kube-system"
+    }
+}
+
+# aws_eks_addon.bedrock["vpc-cni"]:
+resource "aws_eks_addon" "bedrock" {
+    addon_name               = "vpc-cni"
+    addon_version            = "v1.25.0-eksbuild.1"
+    arn                      = "arn:aws:eks:us-east-1:000000000000:addon/project-bedrock-cluster/vpc-cni/15355822-22f5-1590-943d-edfdd3ba22e2"
+    cluster_name             = "project-bedrock-cluster"
+    configuration_values     = null
+    created_at               = "2026-12-19T21:08:09Z"
+    id                       = "project-bedrock-cluster:vpc-cni"
+    modified_at              = "2026-12-19T21:08:09Z"
+    region                   = "us-east-1"
+    service_account_role_arn = null
+    tags                     = {}
+    tags_all                 = {
+        "Project" = "barakat-2026-capstone"
+    }
+
+    namespace_config {
+        namespace = "kube-system"
+    }
+}
+
+# aws_eks_cluster.bedrock:
+resource "aws_eks_cluster" "bedrock" {
+    arn                           = "arn:aws:eks:us-east-1:000000000000:cluster/project-bedrock-cluster"
+    bootstrap_self_managed_addons = true
+    certificate_authority         = [
+        {
+            data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJiekNDQVJXZ0F3SUJBZ0lVZU5IN0ZOeDgxRis1K0RqQWJ5dXd6d0lMRTRzd0NnWUlLb1pJemowRUF3SXcKRlRFVE1CRUdBMVVFQXd3S2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1Ua3lNVEE0TURoYUZ3MHpOakV5TVRZeQpNVEE0TURoYU1CVXhFekFSQmdOVkJBTU1DbXQxWW1WeWJtVjBaWE13V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPClBRTUJCd05DQUFTaFY3NnNndWtNamVKa0xrVE9qNTFwL0NFQTI4d2l4TjhtN3B6UmR0czc3ZHl3QUFURTZkNG0KMmNmRVoxTGJDNktIQ0ZPQzl6N3grV1hmNXh3RWhzWEdvME13UVRBUEJnTlZIUThCQWY4RUJRTURCNFlBTUIwRwpBMVVkRGdRV0JCUlBPQmpreHkxVjhqVXFqQ0JNSHE1Z1dmOHlKREFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQW9HCkNDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFEckwwRXZlTWcva0ZHdGQwaGE5N283OFZNbDRJbEJpaytHd1dxQ0lrZmwKQkFJZ2VWbUduRTJ3TmxkMm9zRmtZL0VKQ0FDbDNBMGg4QXNSVkZNVkYxOFhER3c9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+        },
+    ]
+    created_at                    = "2026-12-19T21:08:08Z"
+    deletion_protection           = false
+    enabled_cluster_log_types     = [
+        "api",
+        "audit",
+        "authenticator",
+    ]
+    endpoint                      = "https://127.0.0.1:39457"
+    id                            = "project-bedrock-cluster"
+    identity                      = [
+        {
+            oidc = [
+                {
+                    issuer = "https://127.0.0.1:9297/id/DE6C699453747418F93DEE658B370084"
+                },
+            ]
+        },
+    ]
+    name                          = "project-bedrock-cluster"
+    platform_version              = "eks.4"
+    region                        = "us-east-1"
+    role_arn                      = "arn:aws:iam::000000000000:role/bedrock-eks-cluster-role"
+    status                        = "ACTIVE"
+    tags                          = {
+        "Name" = "project-bedrock-cluster"
+    }
+    tags_all                      = {
+        "Name"    = "project-bedrock-cluster"
+        "Project" = "barakat-2026-capstone"
+    }
+    version                       = "1.37"
+
+    access_config {
+        authentication_mode                         = "API"
+        bootstrap_cluster_creator_admin_permissions = false
+    }
+
+    compute_config {
+        enabled       = false
+        node_pools    = []
+        node_role_arn = null
+    }
+
+    control_plane_scaling_config {
+        tier = "standard"
+    }
+
+    kube_api_server_config {
+        event_ttl = "60m"
+
+        service_node_port_range {
+            max_port = 32767
+            min_port = 30000
+        }
+    }
+
+    kube_controller_manager_config {
+        horizontal_pod_autoscaler_controller_config {
+            horizontal_pod_autoscaler_sync_period = "15s"
+        }
+        pod_gc_controller_config {
+            terminated_pod_gc_threshold = 12500
+        }
+    }
+
+    kube_scheduler_config {
+        node_resources_fit {
+            scoring_strategy {
+                type = "LeastAllocated"
+
+                resource {
+                    name   = "cpu"
+                    weight = 1
+                }
+                resource {
+                    name   = "memory"
+                    weight = 1
+                }
+            }
+        }
+    }
+
+    kubernetes_network_config {
+        ip_family         = "ipv4"
+        service_ipv4_cidr = "172.20.0.0/16"
+        service_ipv6_cidr = null
+
+        elastic_load_balancing {
+            enabled = false
+        }
+    }
+
+    storage_config {
+        block_storage {
+            enabled = false
+        }
+    }
+
+    upgrade_policy {
+        support_type = "STANDARD"
+    }
+
+    vpc_config {
+        cluster_security_group_id = "sg-000000000000000a4"
+        control_plane_egress_mode = "AWS_MANAGED"
+        endpoint_private_access   = true
+        endpoint_public_access    = true
+        public_access_cidrs       = [
+            "0.0.0.0/0",
+        ]
+        security_group_ids        = []
+        subnet_ids                = [
+            "subnet-00000000000000098",
+            "subnet-0000000000000009a",
+        ]
+        vpc_id                    = "vpc-0000000000000008f"
+    }
+}
+
+# aws_eks_node_group.bedrock:
+resource "aws_eks_node_group" "bedrock" {
+    ami_type               = "AL2023_x86_64_STANDARD"
+    arn                    = "arn:aws:eks:us-east-1:000000000000:nodegroup/project-bedrock-cluster/bedrock-nodes/b24b5b14-919a-96eb-3142-fdb4ca0058ee"
+    capacity_type          = "ON_DEMAND"
+    cluster_name           = "project-bedrock-cluster"
+    disk_size              = 20
+    id                     = "project-bedrock-cluster:bedrock-nodes"
+    instance_types         = [
+        "t3.medium",
+    ]
+    labels                 = {}
+    node_group_name        = "bedrock-nodes"
+    node_group_name_prefix = null
+    node_role_arn          = "arn:aws:iam::000000000000:role/bedrock-eks-node-role"
+    region                 = "us-east-1"
+    release_version        = "1.37.0-20261001"
+    resources              = [
+        {
+            autoscaling_groups              = [
+                {
+                    name = "eks-bedrock-nodes-b24b5b14-919a-96eb-3142-fdb4ca0058ee"
+                },
+            ]
+            remote_access_security_group_id = null
+        },
+    ]
+    status                 = "ACTIVE"
+    subnet_ids             = [
+        "subnet-00000000000000098",
+        "subnet-0000000000000009a",
+    ]
+    tags                   = {
+        "Name" = "bedrock-nodes"
+    }
+    tags_all               = {
+        "Name"    = "bedrock-nodes"
+        "Project" = "barakat-2026-capstone"
+    }
+    version                = "1.37"
+
+    scaling_config {
+        desired_size = 3
+        max_size     = 3
+        min_size     = 2
+    }
+
+    update_config {
+        max_unavailable            = 1
+        max_unavailable_percentage = 0
+        update_strategy            = null
+    }
+}
+
+# aws_eks_pod_identity_association.bedrock_lbc:
+resource "aws_eks_pod_identity_association" "bedrock_lbc" {
+    association_arn      = "arn:aws:eks:us-east-1:000000000000:podidentityassociation/project-bedrock-cluster/a-58vuafeghl38zhsy3"
+    association_id       = "a-58vuafeghl38zhsy3"
+    cluster_name         = "project-bedrock-cluster"
+    disable_session_tags = false
+    id                   = "a-58vuafeghl38zhsy3"
+    namespace            = "kube-system"
+    region               = "us-east-1"
+    role_arn             = "arn:aws:iam::000000000000:role/bedrock-lbc"
+    service_account      = "aws-load-balancer-controller"
+    tags_all             = {
+        "Project" = "barakat-2026-capstone"
+    }
+}
+
+# aws_elasticache_cluster.bedrock_cart_redis:
+resource "aws_elasticache_cluster" "bedrock_cart_redis" {
+    arn                        = "arn:aws:elasticache:us-east-1:000000000000:cluster:bedrock-cart-redis"
+    auto_minor_version_upgrade = "true"
+    availability_zone          = "us-east-1a"
+    az_mode                    = "single-az"
+    cache_nodes                = [
+        {
+            address           = "127.0.153.219"
+            availability_zone = "us-east-1a"
+            id                = "0001"
+            outpost_arn       = null
+            port              = 39387
+        },
+    ]
+    cluster_address            = "127.0.153.219"
+    cluster_id                 = "bedrock-cart-redis"
+    configuration_endpoint     = "127.0.153.219:39387"
+    engine                     = "redis"
+    engine_version             = "7.1"
+    engine_version_actual      = "7.1.0"
+    id                         = "bedrock-cart-redis"
+    ip_discovery               = "ipv4"
+    maintenance_window         = "sun:23:00-mon:01:30"
+    network_type               = "ipv4"
+    node_type                  = "cache.t4g.micro"
+    num_cache_nodes            = 1
+    parameter_group_name       = "default.redis7"
+    port                       = 39387
+    preferred_outpost_arn      = null
+    region                     = "us-east-1"
+    replication_group_id       = null
+    security_group_ids         = [
+        "sg-000000000000000a0",
+    ]
+    snapshot_retention_limit   = 0
+    snapshot_window            = null
+    subnet_group_name          = "bedrock-cache-subnets"
+    tags                       = {
+        "Name" = "bedrock-cart-redis"
+    }
+    tags_all                   = {
+        "Name"    = "bedrock-cart-redis"
+        "Project" = "barakat-2026-capstone"
+    }
+    transit_encryption_enabled = false
+}
+
+# aws_elasticache_subnet_group.bedrock_cache:
+resource "aws_elasticache_subnet_group" "bedrock_cache" {
+    arn         = "arn:aws:elasticache:us-east-1:000000000000:subnetgroup:bedrock-cache-subnets"
+    description = "Private subnets for Project Bedrock Redis"
+    id          = "bedrock-cache-subnets"
+    name        = "bedrock-cache-subnets"
+    region      = "us-east-1"
+    subnet_ids  = [
+        "subnet-00000000000000098",
+        "subnet-0000000000000009a",
+    ]
+    tags        = {}
+    tags_all    = {
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id      = "vpc-0000000000000008f"
+}
+
+# aws_iam_openid_connect_provider.github:
+resource "aws_iam_openid_connect_provider" "github" {
+    arn             = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+    client_id_list  = [
+        "sts.amazonaws.com",
+    ]
+    id              = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+    tags            = {}
+    tags_all        = {
+        "Project" = "barakat-2026-capstone"
+    }
+    thumbprint_list = [
+        "558802f661a78f8fd5e12c8c929be9770fd76775",
+    ]
+    url             = "token.actions.githubusercontent.com"
+}
+
+# aws_iam_role.bedrock_github_actions:
+resource "aws_iam_role" "bedrock_github_actions" {
+    arn                   = "arn:aws:iam::000000000000:role/bedrock-github-actions"
+    assume_role_policy    = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRoleWithWebIdentity"
+                    Condition = {
+                        StringEquals = {
+                            "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+                        }
+                        StringLike   = {
+                            "token.actions.githubusercontent.com:sub" = "repo:sophiatfakoya13-hue/project-bedrock:*"
+                        }
+                    }
+                    Effect    = "Allow"
+                    Principal = {
+                        Federated = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date           = "2026-12-19T21:08:08Z"
+    description           = null
+    force_detach_policies = false
+    id                    = "bedrock-github-actions"
+    managed_policy_arns   = [
+        "arn:aws:iam::aws:policy/AdministratorAccess",
+    ]
+    max_session_duration  = 3600
+    name                  = "bedrock-github-actions"
+    name_prefix           = null
+    path                  = "/"
+    permissions_boundary  = null
+    tags                  = {}
+    tags_all              = {
+        "Project" = "barakat-2026-capstone"
+    }
+    unique_id             = "AROAKWCHDRLOD744GNFOK"
+}
+
+# aws_iam_role.bedrock_lbc:
+resource "aws_iam_role" "bedrock_lbc" {
+    arn                   = "arn:aws:iam::000000000000:role/bedrock-lbc"
+    assume_role_policy    = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = [
+                        "sts:AssumeRole",
+                        "sts:TagSession",
+                    ]
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "pods.eks.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date           = "2026-12-19T21:08:07Z"
+    description           = null
+    force_detach_policies = false
+    id                    = "bedrock-lbc"
+    managed_policy_arns   = []
+    max_session_duration  = 3600
+    name                  = "bedrock-lbc"
+    name_prefix           = null
+    path                  = "/"
+    permissions_boundary  = null
+    tags                  = {}
+    tags_all              = {
+        "Project" = "barakat-2026-capstone"
+    }
+    unique_id             = "AROAOWVOJOY3VBWOJCSHY"
+}
+
+# aws_iam_role.eks_cluster:
+resource "aws_iam_role" "eks_cluster" {
+    arn                   = "arn:aws:iam::000000000000:role/bedrock-eks-cluster-role"
+    assume_role_policy    = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "eks.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date           = "2026-12-19T21:08:07Z"
+    description           = null
+    force_detach_policies = false
+    id                    = "bedrock-eks-cluster-role"
+    managed_policy_arns   = [
+        "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+    ]
+    max_session_duration  = 3600
+    name                  = "bedrock-eks-cluster-role"
+    name_prefix           = null
+    path                  = "/"
+    permissions_boundary  = null
+    tags                  = {}
+    tags_all              = {
+        "Project" = "barakat-2026-capstone"
+    }
+    unique_id             = "AROABGXEQES5NRCCJJWAN"
+}
+
+# aws_iam_role.eks_node:
+resource "aws_iam_role" "eks_node" {
+    arn                   = "arn:aws:iam::000000000000:role/bedrock-eks-node-role"
+    assume_role_policy    = jsonencode(
+        {
+            Statement = [
+                {
+                    Action    = "sts:AssumeRole"
+                    Effect    = "Allow"
+                    Principal = {
+                        Service = "ec2.amazonaws.com"
+                    }
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    create_date           = "2026-12-19T21:08:07Z"
+    description           = null
+    force_detach_policies = false
+    id                    = "bedrock-eks-node-role"
+    managed_policy_arns   = [
+        "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+        "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+        "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+    ]
+    max_session_duration  = 3600
+    name                  = "bedrock-eks-node-role"
+    name_prefix           = null
+    path                  = "/"
+    permissions_boundary  = null
+    tags                  = {}
+    tags_all              = {
+        "Project" = "barakat-2026-capstone"
+    }
+    unique_id             = "AROAN7DDQNT4UYC2BHD35"
+}
+
+# aws_iam_role_policy.bedrock_lbc_policy:
+resource "aws_iam_role_policy" "bedrock_lbc_policy" {
+    id          = "bedrock-lbc:bedrock-lbc-policy"
+    name        = "bedrock-lbc-policy"
+    name_prefix = null
+    policy      = jsonencode(
+        {
+            Statement = [
+                {
+                    Action   = [
+                        "elasticloadbalancing:*",
+                        "ec2:Describe*",
+                        "ec2:Get*",
+                        "ec2:CreateSecurityGroup",
+                        "ec2:AuthorizeSecurityGroupIngress",
+                        "ec2:RevokeSecurityGroupIngress",
+                        "ec2:DeleteSecurityGroup",
+                        "ec2:CreateTags",
+                        "ec2:DeleteTags",
+                    ]
+                    Effect   = "Allow"
+                    Resource = "*"
+                },
+            ]
+            Version   = "2012-10-17"
+        }
+    )
+    role        = "bedrock-lbc"
+}
+
+# aws_iam_role_policy_attachment.eks_cluster_policy:
+resource "aws_iam_role_policy_attachment" "eks_cluster_policy" {
+    id         = "bedrock-eks-cluster-role/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+    role       = "bedrock-eks-cluster-role"
+}
+
+# aws_iam_role_policy_attachment.eks_node_cni:
+resource "aws_iam_role_policy_attachment" "eks_node_cni" {
+    id         = "bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+    role       = "bedrock-eks-node-role"
+}
+
+# aws_iam_role_policy_attachment.eks_node_registry:
+resource "aws_iam_role_policy_attachment" "eks_node_registry" {
+    id         = "bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+    role       = "bedrock-eks-node-role"
+}
+
+# aws_iam_role_policy_attachment.eks_node_worker:
+resource "aws_iam_role_policy_attachment" "eks_node_worker" {
+    id         = "bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+    role       = "bedrock-eks-node-role"
+}
+
+# aws_iam_role_policy_attachment.github_admin:
+resource "aws_iam_role_policy_attachment" "github_admin" {
+    id         = "bedrock-github-actions/arn:aws:iam::aws:policy/AdministratorAccess"
+    policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+    role       = "bedrock-github-actions"
+}
+
+# aws_iam_user.bedrock_dev_view:
+resource "aws_iam_user" "bedrock_dev_view" {
+    arn                  = "arn:aws:iam::000000000000:user/bedrock-dev-view"
+    force_destroy        = false
+    id                   = "bedrock-dev-view"
+    name                 = "bedrock-dev-view"
+    path                 = "/"
+    permissions_boundary = null
+    tags                 = {}
+    tags_all             = {
+        "Project" = "barakat-2026-capstone"
+    }
+    unique_id            = "AIDABGXEQES5NRCCJJWAN"
+}
+
+# aws_iam_user_policy_attachment.dev_readonly:
+resource "aws_iam_user_policy_attachment" "dev_readonly" {
+    id         = "bedrock-dev-view/arn:aws:iam::aws:policy/ReadOnlyAccess"
+    policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    user       = "bedrock-dev-view"
+}
+
+# aws_internet_gateway.bedrock:
+resource "aws_internet_gateway" "bedrock" {
+    arn      = "arn:aws:ec2:us-east-1:000000000000:internet-gateway/igw-00000000000000097"
+    id       = "igw-00000000000000097"
+    owner_id = "000000000000"
+    region   = "us-east-1"
+    tags     = {}
+    tags_all = {
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id   = "vpc-0000000000000008f"
+}
+
+# aws_nat_gateway.bedrock:
+resource "aws_nat_gateway" "bedrock" {
+    allocation_id                      = "eipalloc-000000000000000a3"
+    association_id                     = "eipassoc-000000000000000bb"
+    availability_mode                  = "zonal"
+    connectivity_type                  = "public"
+    id                                 = "nat-000000000000000ba"
+    network_interface_id               = "eni-000000000000000b9"
+    private_ip                         = "10.0.1.4"
+    public_ip                          = "3.0.0.2"
+    region                             = "us-east-1"
+    regional_nat_gateway_address       = []
+    secondary_allocation_ids           = []
+    secondary_private_ip_address_count = 0
+    secondary_private_ip_addresses     = []
+    subnet_id                          = "subnet-0000000000000009c"
+    tags                               = {}
+    tags_all                           = {
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id                             = "vpc-0000000000000008f"
+}
+
+# aws_route_table.private:
+resource "aws_route_table" "private" {
+    arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-000000000000000bc"
+    id               = "rtb-000000000000000bc"
+    owner_id         = "000000000000"
+    propagating_vgws = []
+    region           = "us-east-1"
+    route            = [
+        {
+            carrier_gateway_id         = null
+            cidr_block                 = "0.0.0.0/0"
+            core_network_arn           = null
+            destination_prefix_list_id = null
+            egress_only_gateway_id     = null
+            gateway_id                 = null
+            ipv6_cidr_block            = null
+            local_gateway_id           = null
+            nat_gateway_id             = "nat-000000000000000ba"
+            network_interface_id       = null
+            odb_network_arn            = null
+            transit_gateway_id         = null
+            vpc_endpoint_id            = null
+            vpc_peering_connection_id  = null
+        },
+    ]
+    tags             = {}
+    tags_all         = {
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id           = "vpc-0000000000000008f"
+}
+
+# aws_route_table.public:
+resource "aws_route_table" "public" {
+    arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-000000000000000a2"
+    id               = "rtb-000000000000000a2"
+    owner_id         = "000000000000"
+    propagating_vgws = []
+    region           = "us-east-1"
+    route            = [
+        {
+            carrier_gateway_id         = null
+            cidr_block                 = "0.0.0.0/0"
+            core_network_arn           = null
+            destination_prefix_list_id = null
+            egress_only_gateway_id     = null
+            gateway_id                 = "igw-00000000000000097"
+            ipv6_cidr_block            = null
+            local_gateway_id           = null
+            nat_gateway_id             = null
+            network_interface_id       = null
+            odb_network_arn            = null
+            transit_gateway_id         = null
+            vpc_endpoint_id            = null
+            vpc_peering_connection_id  = null
+        },
+    ]
+    tags             = {}
+    tags_all         = {
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id           = "vpc-0000000000000008f"
+}
+
+# aws_route_table_association.private[0]:
+resource "aws_route_table_association" "private" {
+    gateway_id     = null
+    id             = "rtbassoc-000000000000000bd"
+    region         = "us-east-1"
+    route_table_id = "rtb-000000000000000bc"
+    subnet_id      = "subnet-00000000000000098"
+}
+
+# aws_route_table_association.private[1]:
+resource "aws_route_table_association" "private" {
+    gateway_id     = null
+    id             = "rtbassoc-000000000000000be"
+    region         = "us-east-1"
+    route_table_id = "rtb-000000000000000bc"
+    subnet_id      = "subnet-0000000000000009a"
+}
+
+# aws_route_table_association.public[0]:
+resource "aws_route_table_association" "public" {
+    gateway_id     = null
+    id             = "rtbassoc-000000000000000b7"
+    region         = "us-east-1"
+    route_table_id = "rtb-000000000000000a2"
+    subnet_id      = "subnet-0000000000000009c"
+}
+
+# aws_route_table_association.public[1]:
+resource "aws_route_table_association" "public" {
+    gateway_id     = null
+    id             = "rtbassoc-000000000000000b8"
+    region         = "us-east-1"
+    route_table_id = "rtb-000000000000000a2"
+    subnet_id      = "subnet-0000000000000009e"
+}
+
+# aws_secretsmanager_secret.cart_redis:
+resource "aws_secretsmanager_secret" "cart_redis" {
+    arn                            = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+    description                    = "Redis connection string for the Online Boutique cart service"
+    force_overwrite_replica_secret = false
+    id                             = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+    kms_key_id                     = null
+    name                           = "project-bedrock/cart-redis"
+    name_prefix                    = null
+    policy                         = null
+    recovery_window_in_days        = 30
+    region                         = "us-east-1"
+    tags                           = {
+        "Name" = "project-bedrock-cart-redis"
+    }
+    tags_all                       = {
+        "Name"    = "project-bedrock-cart-redis"
+        "Project" = "barakat-2026-capstone"
+    }
+    type                           = null
+}
+
+# aws_secretsmanager_secret_version.cart_redis:
+resource "aws_secretsmanager_secret_version" "cart_redis" {
+    arn              = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+    id               = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4|terraform-Hm4cngI4fylGOXVE0FkqYOhfST"
+    region           = "us-east-1"
+    secret_arn       = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+    secret_binary    = (sensitive value)
+    secret_id        = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+    secret_string    = (sensitive value)
+    secret_string_wo = (write-only attribute)
+    version_id       = "terraform-Hm4cngI4fylGOXVE0FkqYOhfST"
+    version_stages   = [
+        "AWSCURRENT",
+    ]
+}
+
+# aws_security_group.bedrock_cache:
+resource "aws_security_group" "bedrock_cache" {
+    arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-000000000000000a0"
+    description            = "Allow Redis access from the project VPC"
+    egress                 = [
+        {
+            cidr_blocks      = [
+                "0.0.0.0/0",
+            ]
+            description      = null
+            from_port        = 0
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "-1"
+            security_groups  = []
+            self             = false
+            to_port          = 0
+        },
+    ]
+    id                     = "sg-000000000000000a0"
+    ingress                = [
+        {
+            cidr_blocks      = [
+                "10.0.0.0/16",
+            ]
+            description      = "Redis access within the VPC"
+            from_port        = 6379
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "tcp"
+            security_groups  = []
+            self             = false
+            to_port          = 6379
+        },
+    ]
+    name                   = "bedrock-cache-sg"
+    name_prefix            = null
+    owner_id               = "000000000000"
+    region                 = "us-east-1"
+    revoke_rules_on_delete = false
+    tags                   = {
+        "Name" = "bedrock-cache-sg"
+    }
+    tags_all               = {
+        "Name"    = "bedrock-cache-sg"
+        "Project" = "barakat-2026-capstone"
+    }
+    vpc_id                 = "vpc-0000000000000008f"
+}
+
+# aws_subnet.private[0]:
+resource "aws_subnet" "private" {
+    arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-00000000000000098"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "us-east-1a"
+    availability_zone_id                           = "use1-az1"
+    cidr_block                                     = "10.0.3.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-00000000000000098"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = false
+    network_firewall_connectivity_type             = null
+    outpost_arn                                    = null
+    owner_id                                       = "000000000000"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    region                                         = "us-east-1"
+    tags                                           = {
+        "Name"                            = "project-bedrock-private-1"
+        "kubernetes.io/role/internal-elb" = "1"
+    }
+    tags_all                                       = {
+        "Name"                            = "project-bedrock-private-1"
+        "Project"                         = "barakat-2026-capstone"
+        "kubernetes.io/role/internal-elb" = "1"
+    }
+    vpc_id                                         = "vpc-0000000000000008f"
+}
+
+# aws_subnet.private[1]:
+resource "aws_subnet" "private" {
+    arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-0000000000000009a"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "us-east-1b"
+    availability_zone_id                           = "use1-az2"
+    cidr_block                                     = "10.0.4.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-0000000000000009a"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = false
+    network_firewall_connectivity_type             = null
+    outpost_arn                                    = null
+    owner_id                                       = "000000000000"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    region                                         = "us-east-1"
+    tags                                           = {
+        "Name"                            = "project-bedrock-private-2"
+        "kubernetes.io/role/internal-elb" = "1"
+    }
+    tags_all                                       = {
+        "Name"                            = "project-bedrock-private-2"
+        "Project"                         = "barakat-2026-capstone"
+        "kubernetes.io/role/internal-elb" = "1"
+    }
+    vpc_id                                         = "vpc-0000000000000008f"
+}
+
+# aws_subnet.public[0]:
+resource "aws_subnet" "public" {
+    arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-0000000000000009c"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "us-east-1a"
+    availability_zone_id                           = "use1-az1"
+    cidr_block                                     = "10.0.1.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-0000000000000009c"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = true
+    network_firewall_connectivity_type             = null
+    outpost_arn                                    = null
+    owner_id                                       = "000000000000"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    region                                         = "us-east-1"
+    tags                                           = {
+        "Name"                   = "project-bedrock-public-1"
+        "kubernetes.io/role/elb" = "1"
+    }
+    tags_all                                       = {
+        "Name"                   = "project-bedrock-public-1"
+        "Project"                = "barakat-2026-capstone"
+        "kubernetes.io/role/elb" = "1"
+    }
+    vpc_id                                         = "vpc-0000000000000008f"
+}
+
+# aws_subnet.public[1]:
+resource "aws_subnet" "public" {
+    arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-0000000000000009e"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "us-east-1b"
+    availability_zone_id                           = "use1-az2"
+    cidr_block                                     = "10.0.2.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-0000000000000009e"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = true
+    network_firewall_connectivity_type             = null
+    outpost_arn                                    = null
+    owner_id                                       = "000000000000"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    region                                         = "us-east-1"
+    tags                                           = {
+        "Name"                   = "project-bedrock-public-2"
+        "kubernetes.io/role/elb" = "1"
+    }
+    tags_all                                       = {
+        "Name"                   = "project-bedrock-public-2"
+        "Project"                = "barakat-2026-capstone"
+        "kubernetes.io/role/elb" = "1"
+    }
+    vpc_id                                         = "vpc-0000000000000008f"
+}
+
+# aws_vpc.bedrock:
+resource "aws_vpc" "bedrock" {
+    arn                                  = "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-0000000000000008f"
+    assign_generated_ipv6_cidr_block     = false
+    cidr_block                           = "10.0.0.0/16"
+    default_network_acl_id               = "acl-00000000000000091"
+    default_route_table_id               = "rtb-00000000000000092"
+    default_security_group_id            = "sg-00000000000000094"
+    dhcp_options_id                      = "dopt-00000000000000003"
+    enable_dns_hostnames                 = true
+    enable_dns_support                   = true
+    enable_network_address_usage_metrics = false
+    id                                   = "vpc-0000000000000008f"
+    instance_tenancy                     = "default"
+    ipv6_association_id                  = null
+    ipv6_cidr_block                      = null
+    ipv6_cidr_block_network_border_group = null
+    ipv6_ipam_pool_id                    = null
+    ipv6_netmask_length                  = 0
+    main_route_table_id                  = "rtb-00000000000000092"
+    network_firewall_association         = []
+    owner_id                             = "000000000000"
+    region                               = "us-east-1"
+    tags                                 = {
+        "Name" = "project-bedrock-vpc"
+    }
+    tags_all                             = {
+        "Name"    = "project-bedrock-vpc"
+        "Project" = "barakat-2026-capstone"
+    }
+}
+
+
+Outputs:
+
+ecr_repository_urls = {
+    adservice             = "127.0.0.1:44241/project-bedrock/adservice"
+    cartservice           = "127.0.0.1:44241/project-bedrock/cartservice"
+    checkoutservice       = "127.0.0.1:44241/project-bedrock/checkoutservice"
+    currencyservice       = "127.0.0.1:44241/project-bedrock/currencyservice"
+    emailservice          = "127.0.0.1:44241/project-bedrock/emailservice"
+    frontend              = "127.0.0.1:44241/project-bedrock/frontend"
+    loadgenerator         = "127.0.0.1:44241/project-bedrock/loadgenerator"
+    paymentservice        = "127.0.0.1:44241/project-bedrock/paymentservice"
+    productcatalogservice = "127.0.0.1:44241/project-bedrock/productcatalogservice"
+    recommendationservice = "127.0.0.1:44241/project-bedrock/recommendationservice"
+    shippingservice       = "127.0.0.1:44241/project-bedrock/shippingservice"
+}
+eks_cluster_certificate_authority = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJiekNDQVJXZ0F3SUJBZ0lVZU5IN0ZOeDgxRis1K0RqQWJ5dXd6d0lMRTRzd0NnWUlLb1pJemowRUF3SXcKRlRFVE1CRUdBMVVFQXd3S2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1Ua3lNVEE0TURoYUZ3MHpOakV5TVRZeQpNVEE0TURoYU1CVXhFekFSQmdOVkJBTU1DbXQxWW1WeWJtVjBaWE13V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPClBRTUJCd05DQUFTaFY3NnNndWtNamVKa0xrVE9qNTFwL0NFQTI4d2l4TjhtN3B6UmR0czc3ZHl3QUFURTZkNG0KMmNmRVoxTGJDNktIQ0ZPQzl6N3grV1hmNXh3RWhzWEdvME13UVRBUEJnTlZIUThCQWY4RUJRTURCNFlBTUIwRwpBMVVkRGdRV0JCUlBPQmpreHkxVjhqVXFqQ0JNSHE1Z1dmOHlKREFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQW9HCkNDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFEckwwRXZlTWcva0ZHdGQwaGE5N283OFZNbDRJbEJpaytHd1dxQ0lrZmwKQkFJZ2VWbUduRTJ3TmxkMm9zRmtZL0VKQ0FDbDNBMGg4QXNSVkZNVkYxOFhER3c9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+eks_cluster_endpoint = "https://127.0.0.1:39457"
+eks_cluster_name = "project-bedrock-cluster"
+private_subnet_ids = [
+    "subnet-00000000000000098",
+    "subnet-0000000000000009a",
+]
+redis_endpoint = "127.0.153.219"
+redis_secret_arn = "arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-ZnMVb4"
+vpc_id = "vpc-0000000000000008f"

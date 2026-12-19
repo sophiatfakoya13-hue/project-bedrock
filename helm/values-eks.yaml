@@ -1,0 +1,18 @@
+images:
+  repository: "REPLACE_WITH_ECR_REGISTRY/project-bedrock"
+  tag: "REPLACE_WITH_GIT_SHA"
+
+frontend:
+  platform: aws
+  externalService: true
+
+cartDatabase:
+  type: redis
+  connectionString: "REPLACE_WITH_REDIS_ENDPOINT:6379"
+  inClusterRedis:
+    create: false
+    name: redis-cart
+
+shoppingAssistantService:
+  create: false
+  name: shoppingassistantservice

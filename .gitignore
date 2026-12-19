@@ -1,0 +1,13 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform-emulator/
+emulator_override.tf
+*.tfvars
+!terraform/emulator.tfvars
+emulator/
+.aws/
+emulator_credentials
+config
+ca.pem
+truststore.p12

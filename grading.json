@@ -1,0 +1,42 @@
+{
+  "cluster_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://127.0.0.1:39457"
+  },
+  "cluster_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "project-bedrock-cluster"
+  },
+  "ecr_repository_prefix": {
+    "sensitive": false,
+    "type": "string",
+    "value": "127.0.0.1:44241/project-bedrock"
+  },
+  "github_actions_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::000000000000:role/bedrock-github-actions"
+  },
+  "redis_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "127.0.153.219"
+  },
+  "redis_secret_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "project-bedrock/cart-redis"
+  },
+  "region": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-east-1"
+  },
+  "vpc_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "vpc-0000000000000008f"
+  }
+}
