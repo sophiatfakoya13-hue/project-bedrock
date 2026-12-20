@@ -19,7 +19,7 @@ env:
   AWS_REGION: us-east-1
   EKS_CLUSTER_NAME: project-bedrock-cluster
   NAMESPACE: online-boutique
-  RELEASE_NAME: onlineboutique
+  RELEASE_NAME: online-boutique
   ECR_PREFIX: project-bedrock
 
 jobs:
