@@ -60,6 +60,7 @@ jobs:
             productcatalogservice
             recommendationservice
             shippingservice
+            shoppingassistantservice
           )
 
           for service in "${services[@]}"; do
@@ -68,6 +69,10 @@ jobs:
             if [ "$service" = "cartservice" ]; then
               context="src/cartservice/src"
             fi
+
+            echo "Building service: $service"
+            echo "Dockerfile: src/$service/Dockerfile"
+            echo "Build context: $context"
 
             docker build \
               --platform linux/amd64 \
