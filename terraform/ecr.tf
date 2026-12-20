@@ -30,20 +30,22 @@ resource "aws_ecr_repository" "bedrock" {
 }
 
 resource "aws_ecr_lifecycle_policy" "bedrock" {
-  for_each = aws_ecr_repository.bedrock
+  for_each = toset(local.ecr_services)
 
-  repository = each.value.name
+  repository = aws_ecr_repository.bedrock[each.value].name
 
   policy = jsonencode({
     rules = [
       {
         rulePriority = 1
         description  = "Keep only the latest 10 images"
+
         selection = {
           tagStatus   = "any"
           countType   = "imageCountMoreThan"
           countNumber = 10
         }
+
         action = {
           type = "expire"
         }

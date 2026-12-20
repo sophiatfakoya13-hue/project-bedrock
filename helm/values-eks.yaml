@@ -1,6 +1,6 @@
 images:
-  repository: "REPLACE_WITH_ECR_REGISTRY/project-bedrock"
-  tag: "REPLACE_WITH_GIT_SHA"
+  repository: "532341580886.dkr.ecr.us-east-1.amazonaws.com/project-bedrock"
+  tag: "dac61058dc9837d6911acd9f8b05d91e1b80c971"
 
 frontend:
   platform: aws
@@ -8,7 +8,7 @@ frontend:
 
 cartDatabase:
   type: redis
-  connectionString: "REPLACE_WITH_REDIS_ENDPOINT:6379"
+  connectionString: "bedrock-cart-redis.jdenxo.0001.use1.cache.amazonaws.com:6379"
   inClusterRedis:
     create: false
     name: redis-cart
