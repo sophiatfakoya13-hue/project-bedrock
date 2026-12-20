@@ -65,19 +65,21 @@ jobs:
 
           for service in "${services[@]}"; do
             context="src/$service"
+            dockerfile="src/$service/Dockerfile"
 
             if [ "$service" = "cartservice" ]; then
               context="src/cartservice/src"
+              dockerfile="src/cartservice/src/Dockerfile"
             fi
 
             echo "Building service: $service"
-            echo "Dockerfile: src/$service/Dockerfile"
+            echo "Dockerfile: $dockerfile"
             echo "Build context: $context"
 
             docker build \
               --platform linux/amd64 \
               -t "$ECR_REGISTRY/$ECR_PREFIX/$service:$IMAGE_TAG" \
-              -f "src/$service/Dockerfile" \
+              -f "$dockerfile" \
               "$context"
 
             docker push "$ECR_REGISTRY/$ECR_PREFIX/$service:$IMAGE_TAG"
